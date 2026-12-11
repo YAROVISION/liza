@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ясність Психологія — Психологічна терапія в Києві та онлайн</title>
+  <meta name="description" content="Професійне психологічне консультування та психотерапія в Києві та онлайн. Індивідуальні, парні, сімейні та групові консультації в доказових підходах.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Ясність Психологія — на головну">
+        <svg class="brand-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 6C13.7 6 7 12.7 7 21C7 25.8 9.2 30.1 12.7 32.9V38H27.5V34.1C32.4 31.8 36 26.8 36 21C36 12.7 29.7 6 22 6Z" stroke="#3ecddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 28C22 22 25.5 17 30 15.5C29.2 21.2 25.8 25 22 28Z" stroke="#3ecddb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 28C22 23 19.2 19.4 15.5 18.2C16.2 22.8 18.8 26 22 28Z" stroke="#3ecddb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-think">ясність</span>
+          <span class="brand-psych">ПСИХОЛОГІЯ</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Головна навігація">
+          <a href="#about" class="nav-link">Про нас</a>
+          <a href="#services" class="nav-link">Послуги</a>
+          <a href="#testimonials" class="nav-link">Відгуки</a>
+          <a href="#contacts" class="nav-link">Контакти</a>
+        </nav>
+
+        <div class="social-list social-list--teal header-socials">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 8.4a2.7 2.7 0 0 0-1.9-1.9C17.6 6 12 6 12 6s-5.6 0-7.3.5a2.7 2.7 0 0 0-1.9 1.9C2.3 10.1 2.3 12 2.3 12s0 1.9.5 3.6a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.3.5 7.3.5s5.6 0 7.3-.5a2.7 2.7 0 0 0 1.9-1.9c.5-1.7.5-3.6.5-3.6s0-1.9-.5-3.6ZM10 14.8V9.2l4.8 2.8L10 14.8Z"/></svg>
+          </a>
+        </div>
+
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобільна навігація">
+          <a href="#about" class="mobile-nav-link">Про нас</a>
+          <a href="#services" class="mobile-nav-link">Послуги</a>
+          <a href="#testimonials" class="mobile-nav-link">Відгуки</a>
+          <a href="#contacts" class="mobile-nav-link">Контакти</a>
+        </nav>
+        <div class="mobile-menu-actions">
+          <a href="#contact-form" class="btn btn-primary btn-md mobile-cta">Записатися на сесію</a>
+          <div class="social-list social-list--teal">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 8.4a2.7 2.7 0 0 0-1.9-1.9C17.6 6 12 6 12 6s-5.6 0-7.3.5a2.7 2.7 0 0 0-1.9 1.9C2.3 10.1 2.3 12 2.3 12s0 1.9.5 3.6a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.3.5 7.3.5s5.6 0 7.3-.5a2.7 2.7 0 0 0 1.9-1.9c.5-1.7.5-3.6.5-3.6s0-1.9-.5-3.6ZM10 14.8V9.2l4.8 2.8L10 14.8Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="hero section-soft">
+      <div class="decor-orbs" aria-hidden="true">
+        <span class="orb orb--hero-1"></span>
+        <span class="orb orb--hero-ring"></span>
+        <span class="orb orb--hero-2"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-lead">Кожен час від часу стикається зі складними переживаннями. Як сертифіковані психологи, ми допомагаємо пройти їх бережно й професійно.</p>
+          <h1 class="hero-title">Психологічна терапія в Києві та онлайн<span class="accent-dot">.</span></h1>
+          <div class="hero-actions">
+            <a href="#contact-form" class="btn btn-primary btn-lg">Записатися на сесію</a>
+            <a href="#about" class="btn btn-muted btn-lg">Дізнатися більше</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/images/hero-therapist.jpg" alt="Психологиня Гулак Єлізавета Артемівна — індивідуальне та сімейне консультування" class="hero-portrait">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STATISTICS ==================== -->
+    <section class="stats-section section-white">
+      <svg class="decor-curves decor-curves--stats" viewBox="0 0 1440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-40 240C220 120 480 310 790 210C1060 120 1290 220 1480 140" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+        <circle cx="1290" cy="84" r="34" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+        <circle cx="150" cy="70" r="18" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+      </svg>
+      <div class="container">
+        <div class="section-header section-header--left">
+          <span class="eyebrow">СТАТИСТИКА</span>
+          <h2 class="section-title">Наші результати в цифрах</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <p class="stat-label">Допомогли знайти внутрішню опору</p>
+            <div class="stat-metric">
+              <span class="stat-number">1200</span>
+              <span class="stat-caption">клієнтів за останні роки практики</span>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <p class="stat-label">Працюємо з різними запитами</p>
+            <div class="stat-metric">
+              <span class="stat-number">15+</span>
+              <span class="stat-caption">напрямків та емоційних станів</span>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <p class="stat-label">Помітне полегшення вже за 8–10 сесій</p>
+            <div class="stat-metric">
+              <span class="stat-number">92%</span>
+              <span class="stat-caption">позитивних змін за відгуками клієнтів</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT & TEAM ==================== -->
+    <section class="about-section section-soft" id="about">
+      <div class="decor-orbs" aria-hidden="true">
+        <span class="orb orb--about-ring"></span>
+        <span class="orb orb--about-circle"></span>
+      </div>
+      <div class="container about-grid">
+        <div class="about-info">
+          <span class="eyebrow">ПРО НАС</span>
+          <h2 class="section-title">Психологічне консультування</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="lead-text">Ми створили простір «Ясність», де можна говорити про складне без осуду, тиску та готових шаблонів.</p>
+          <p class="body-text">Наші спеціалісти поєднують когнітивно-поведінкову терапію (КПТ), гештальт-підхід та сімейне системне консультування. Ми регулярно проходимо супервізію, особисту терапію й суворо дотримуємося етичного кодексу та конфіденційності.</p>
+          <div class="social-list social-list--teal about-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 8.4a2.7 2.7 0 0 0-1.9-1.9C17.6 6 12 6 12 6s-5.6 0-7.3.5a2.7 2.7 0 0 0-1.9 1.9C2.3 10.1 2.3 12 2.3 12s0 1.9.5 3.6a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.3.5 7.3.5s5.6 0 7.3-.5a2.7 2.7 0 0 0 1.9-1.9c.5-1.7.5-3.6.5-3.6s0-1.9-.5-3.6ZM10 14.8V9.2l4.8 2.8L10 14.8Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <h3 class="team-card-title">Наша команда</h3>
+
+          <article class="team-member">
+            <div class="team-avatar-ring">
+              <img src="assets/images/team-olena.jpg" alt="Гулак Єлізавета Артемівна — головний психолог, клінічна психологиня, КПТ-терапевтка">
+            </div>
+            <div class="team-member-info">
+              <h4 class="member-name">Гулак Єлізавета Артемівна</h4>
+              <p class="member-bio">Головний психолог центру, клінічна психологиня, КПТ-терапевтка, 11 років практики. Членкиня Української асоціації когнітивно-поведінкової терапії. Працює з тривожністю, вигоранням, панічними атаками та депресивними станами.</p>
+            </div>
+          </article>
+
+          <article class="team-member">
+            <div class="team-avatar-ring">
+              <img src="assets/images/team-iryna.jpg" alt="Ірина Савченко — сімейна та дитяча психотерапевтка">
+            </div>
+            <div class="team-member-info">
+              <h4 class="member-name">Ірина Савченко</h4>
+              <p class="member-bio">Сімейна та дитяча психотерапевтка, гештальт-підхід, 9 років досвіду. Допомагає парам відновити діалог, підтримує батьків і підлітків у кризові періоди та адаптації до змін.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ADVANTAGES ("WHY CHOOSE US") ==================== -->
+    <section class="advantages-section wave-split-section">
+      <div class="decor-orbs" aria-hidden="true">
+        <span class="orb orb--adv-1"></span>
+        <span class="orb orb--adv-ring"></span>
+      </div>
+      <div class="wave-bottom-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,70 C360,150 1080,0 1440,85 L1440,160 L0,160 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">ПЕРЕВАГИ</span>
+          <h2 class="section-title">Чому обирають нас</h2>
+          <div class="dots-divider dots-divider--teal" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Ми дбаємо про вашу безпеку, комфорт і прозорість на кожному етапі роботи.</p>
+        </div>
+
+        <div class="advantages-grid">
+          <article class="adv-card">
+            <div class="adv-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 14C17.5 14 13 18.8 13 24.5C13 26.8 13.8 28.9 15.1 30.6C13.8 32.3 13 34.4 13 36.8C13 42.4 17.5 47 23.5 47H29V14H24Z" stroke="#fa3668" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M40 14C46.5 14 51 18.8 51 24.5C51 26.8 50.2 28.9 48.9 30.6C50.2 32.3 51 34.4 51 36.8C51 42.4 46.5 47 40.5 47H35V14H40Z" stroke="#fa3668" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 6V10M18 8L20.5 11.5M46 8L43.5 11.5M22 25C24 25 25.5 26.5 25.5 28.5M42 25C40 25 38.5 26.5 38.5 28.5" stroke="#fa3668" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Великий досвід<span class="accent-dot-teal">.</span></h3>
+            <p class="body-text">Понад 10 років практичної роботи, профільна вища освіта, міжнародні сертифікації та регулярні інтервізії з колегами.</p>
+          </article>
+
+          <article class="adv-card">
+            <div class="adv-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="19" cy="22" r="5" stroke="#fa3668" stroke-width="2"/>
+                <path d="M10 46V39C10 34.6 13.6 31 18 31H20C23 31 25.6 32.6 27 35" stroke="#fa3668" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="45" cy="22" r="5" stroke="#fa3668" stroke-width="2"/>
+                <path d="M54 46V39C54 34.6 50.4 31 46 31H44C41 31 38.4 32.6 37 35" stroke="#fa3668" stroke-width="2" stroke-linecap="round"/>
+                <path d="M32 50V32M32 38C32 33 36 29 40 28C39 33 35.5 36.5 32 38ZM32 36C32 31.5 28.5 28 25 27C25.8 31.5 28.8 34.5 32 36Z" stroke="#fa3668" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Сучасні методи<span class="accent-dot-teal">.</span></h3>
+            <p class="body-text">Використовуємо лише науково обґрунтовані терапевтичні протоколи, адаптуючи темп і інструменти під ваш індивідуальний стан.</p>
+          </article>
+
+          <article class="adv-card">
+            <div class="adv-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 50V44.5C16.5 41.5 13 35.8 13 29.2C13 19.2 21.1 11 31 11C40.9 11 49 19.2 49 29.2C49 32.6 48 35.8 46.2 38.5L49 44L43 44.5V50" stroke="#fa3668" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="29" cy="27" r="6" stroke="#fa3668" stroke-width="2"/>
+                <path d="M29 18V21M29 33V36M20 27H23M35 27H38M22.5 20.5L24.7 22.7M33.3 31.3L35.5 33.5M35.5 20.5L33.3 22.7M24.7 31.3L22.5 33.5" stroke="#fa3668" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Будь-які запити<span class="accent-dot-teal">.</span></h3>
+            <p class="body-text">Працюємо з тривогою, кризами у стосунках, втратою сенсу, низькою самооцінкою, батьківством і професійним вигоранням.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. RECOGNITION / AWARDS ==================== -->
+    <section class="awards-section section-white">
+      <div class="container awards-grid">
+        <div class="awards-intro">
+          <span class="eyebrow">ВИЗНАННЯ</span>
+          <h2 class="section-title">Нагороди та сертифікації</h2>
+          <div class="dots-divider dots-divider--teal" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="lead-text">Наш центр має визнання професійних асоціацій та бере участь у міжнародних освітніх програмах.</p>
+        </div>
+
+        <div class="award-item">
+          <div class="award-emblem" aria-hidden="true">
+            <svg viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="55" cy="36" r="22" stroke="#8e94a0" stroke-width="1.8"/>
+              <path d="M46 36L52 42L65 29" stroke="#8e94a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 24C22 31 22 43 29 51M84 24C88 31 88 43 81 51" stroke="#8e94a0" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M44 56L40 70L55 64L70 70L66 56" stroke="#8e94a0" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="award-caption">Найкраща приватна практика</p>
+        </div>
+
+        <div class="award-item">
+          <div class="award-emblem" aria-hidden="true">
+            <svg viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="55,14 63,29 79,31 67,43 70,59 55,51 40,59 43,43 31,31 47,29" stroke="#8e94a0" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="55" cy="38" r="7" stroke="#8e94a0" stroke-width="1.5"/>
+              <path d="M26 67H84" stroke="#8e94a0" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="award-caption">Психотерапія для дорослих</p>
+        </div>
+
+        <div class="award-item">
+          <div class="award-emblem" aria-hidden="true">
+            <svg viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="28" y="16" width="54" height="40" rx="6" stroke="#8e94a0" stroke-width="1.8"/>
+              <path d="M38 30H72M38 38H64M38 46H56" stroke="#8e94a0" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="72" cy="52" r="10" fill="#ffffff" stroke="#8e94a0" stroke-width="1.8"/>
+              <path d="M68 52L71 55L77 49" stroke="#8e94a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="award-caption">Сучасні доказові підходи</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. HELP & SUPPORT PARALLAX BANNER ==================== -->
+    <section class="parallax-section trust-section">
+      <div class="container">
+        <div class="floating-card floating-card--left">
+          <span class="eyebrow">ДОПОМОГА ТА ПІДТРИМКА</span>
+          <h2 class="section-title">Нам можна довіряти</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="lead-text">Життєві зміни починаються з безпечної розмови, де вас чують і поважають ваші кордони.</p>
+          <p class="body-text">Ми гарантуємо повну конфіденційність кожної зустрічі. Навіть якщо ви ще не знаєте, як сформулювати свій запит, ми допоможемо м'яко розібратися в переживаннях і знайти реальні кроки до внутрішньої рівноваги.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. SERVICES CAROUSEL ==================== -->
+    <section class="services-section section-white" id="services">
+      <svg class="decor-curves decor-curves--services" viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-40 120C240 20 560 190 880 95C1140 20 1320 140 1480 85" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+        <circle cx="1160" cy="55" r="24" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+      </svg>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">ЩО МИ ПРОПОНУЄМО</span>
+          <h2 class="section-title">Послуги</h2>
+          <div class="dots-divider dots-divider--teal" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Прозорі формати та чесна вартість — оберіть підтримку, яка підходить саме вам.</p>
+        </div>
+
+        <div class="carousel-wrapper services-carousel" id="servicesCarousel">
+          <button class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Попередня послуга">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="servicesTrack">
+              <article class="service-card">
+                <div class="service-image-wrap">
+                  <img src="assets/images/service-group.jpg" alt="Групова терапія">
+                </div>
+                <h3 class="card-title">Групова терапія</h3>
+                <p class="body-text">Тепла терапевтична група до 8 учасників для розвитку довіри, проживання схожого досвіду та взаємопідтримки.</p>
+                <p class="service-price">900 ₴ / сесія</p>
+              </article>
+
+              <article class="service-card">
+                <div class="service-image-wrap">
+                  <img src="assets/images/service-individual.jpg" alt="Індивідуальна консультація">
+                </div>
+                <h3 class="card-title">Індивідуальна консультація</h3>
+                <p class="body-text">Особиста робота з психологом онлайн або в кабінеті: тривога, самооцінка, межі, життєві рішення та емоційне вигорання.</p>
+                <p class="service-price">1 800 ₴ / 50 хв</p>
+              </article>
+
+              <article class="service-card">
+                <div class="service-image-wrap">
+                  <img src="assets/images/service-couples.jpg" alt="Парна терапія">
+                </div>
+                <h3 class="card-title">Парна терапія</h3>
+                <p class="body-text">Простір для партнерів, щоб навчитися чути одне одного, конструктивно вирішувати конфлікти та відновлювати близькість.</p>
+                <p class="service-price">2 600 ₴ / 80 хв</p>
+              </article>
+
+              <article class="service-card">
+                <div class="service-image-wrap">
+                  <img src="assets/images/service-depression.jpg" alt="Депресія та проживання втрати">
+                </div>
+                <h3 class="card-title">Депресія та проживання втрати</h3>
+                <p class="body-text">Бережний супровід у періоди виснаження, апатії, горювання або різких життєвих змін із фокусом на відновлення ресурсу.</p>
+                <p class="service-price">1 900 ₴ / 50 хв</p>
+              </article>
+
+              <article class="service-card">
+                <div class="service-image-wrap">
+                  <img src="assets/images/service-child.jpg" alt="Дитяча та підліткова психологія">
+                </div>
+                <h3 class="card-title">Дитяча та підліткова психологія</h3>
+                <p class="body-text">Допомога дітям і підліткам у подоланні страхів, труднощів у школі, спілкуванні та підтримка батьків у вихованні.</p>
+                <p class="service-price">1 600 ₴ / 50 хв</p>
+              </article>
+            </div>
+          </div>
+
+          <button class="carousel-arrow carousel-arrow--next" type="button" aria-label="Наступна послуга">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="servicesDots" role="tablist" aria-label="Слайди послуг"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. REQUEST APPOINTMENT PARALLAX FORM ==================== -->
+    <section class="parallax-section appointment-section" id="contact-form">
+      <div class="container appointment-container">
+        <div class="floating-card floating-card--right appointment-card">
+          <span class="eyebrow">ЗАПИС НА КОНСУЛЬТАЦІЮ</span>
+          <h2 class="section-title">Хочете змінити своє життя на краще?</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Залиште заявку нижче — адміністратор зв'яжеться з вами протягом 2 годин у робочий час для підтвердження.</p>
+
+          <div class="event-prefill-badge" id="eventPrefillBadge" hidden>
+            <span id="eventPrefillText"></span>
+            <button type="button" id="clearEventPrefill" aria-label="Скасувати вибір події">&times;</button>
+          </div>
+
+          <form class="appointment-form" id="appointmentForm" novalidate>
+            <div class="form-field">
+              <input type="text" id="clientName" name="name" class="pill-input" placeholder="Введіть ваше ім'я*" required autocomplete="name">
+              <span class="field-error" id="nameError"></span>
+            </div>
+
+            <div class="form-field">
+              <input type="tel" id="clientPhone" name="phone" class="pill-input" placeholder="Введіть номер телефону*" required autocomplete="tel">
+              <span class="field-error" id="phoneError"></span>
+            </div>
+
+            <div class="form-field">
+              <input type="email" id="clientEmail" name="email" class="pill-input" placeholder="Введіть ваш e-mail*" required autocomplete="email">
+              <span class="field-error" id="emailError"></span>
+            </div>
+
+            <div class="form-field datetime-field" id="datetimeField">
+              <button type="button" id="datePickerTrigger" class="pill-input pill-input--picker" aria-haspopup="dialog" aria-expanded="false">
+                <span id="datePickerDisplay" class="picker-placeholder">Оберіть дату</span>
+                <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </button>
+              <input type="hidden" id="clientDateTime" name="datetime" value="">
+
+              <!-- Custom Ukrainian Date & Time Picker Popover -->
+              <div class="datetime-popover" id="datetimePopover" role="dialog" aria-label="Вибір дати та часу консультації" hidden>
+                <div class="dp-calendar">
+                  <div class="dp-header">
+                    <button type="button" class="dp-nav-btn" id="dpPrevMonth" aria-label="Попередній місяць">&lsaquo;</button>
+                    <span class="dp-month-label" id="dpMonthLabel"></span>
+                    <button type="button" class="dp-nav-btn" id="dpNextMonth" aria-label="Наступний місяць">&rsaquo;</button>
+                  </div>
+                  <div class="dp-weekdays" aria-hidden="true">
+                    <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+                  </div>
+                  <div class="dp-days" id="dpDaysGrid"></div>
+                </div>
+                <div class="dp-times">
+                  <div class="dp-times-title">Час</div>
+                  <div class="dp-times-list" id="dpTimesList"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Надіслати заявку</button>
+
+            <div class="form-success" id="formSuccess" role="status" hidden>
+              Дякуємо! Вашу заявку прийнято. Ми зв'яжемося з вами найближчим часом, щоб узгодити деталі сесії.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. TESTIMONIALS ==================== -->
+    <section class="testimonials-section wave-split-section" id="testimonials">
+      <div class="decor-orbs" aria-hidden="true">
+        <span class="orb orb--test-1"></span>
+        <span class="orb orb--test-ring"></span>
+      </div>
+      <div class="wave-bottom-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,70 C360,150 1080,0 1440,85 L1440,160 L0,160 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">ВІДГУКИ</span>
+          <h2 class="section-title">Що кажуть наші клієнти</h2>
+          <div class="dots-divider dots-divider--teal" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Історії людей, які пройшли терапію та погодилися поділитися досвідом з дотриманням конфіденційності.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <img src="assets/images/client-1.jpg" alt="Аліна Орленко" class="testimonial-avatar">
+            <h3 class="card-title">Аліна Орленко</h3>
+            <span class="teal-bar" aria-hidden="true"></span>
+            <p class="body-text">«Звернулася з постійною тривогою та безсонням. За три місяці індивідуальних сесій навчилася помічати свої тригери й нарешті повернула відчуття спокою в повсякденні.»</p>
+          </article>
+
+          <article class="testimonial-card">
+            <img src="assets/images/client-2.jpg" alt="Денис Поліщук" class="testimonial-avatar">
+            <h3 class="card-title">Денис Поліщук</h3>
+            <span class="teal-bar" aria-hidden="true"></span>
+            <p class="body-text">«Довго вагався перед першою зустріччю, але атмосфера в кабінеті одразу зняла напругу. Отримав чіткі інструменти, які допомогли вийти з професійного вигорання.»</p>
+          </article>
+
+          <article class="testimonial-card">
+            <img src="assets/images/client-3.jpg" alt="Оксана Гордієнко" class="testimonial-avatar">
+            <h3 class="card-title">Оксана Гордієнко</h3>
+            <span class="teal-bar" aria-hidden="true"></span>
+            <p class="body-text">«Сімейна консультація буквально врятувала наш діалог із сином-підлітком. Дякую Ірині за тактовність, тепло і практичні поради без нотацій.»</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. PARTNERS CAROUSEL ==================== -->
+    <section class="partners-section section-white">
+      <svg class="decor-curves decor-curves--partners" viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-20 80C290 160 660 20 1020 120C1210 170 1350 90 1460 60" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+        <circle cx="220" cy="60" r="22" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+      </svg>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">ПАРТНЕРИ</span>
+          <h2 class="section-title">Партнери та асоціації</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Ми співпрацюємо з профільними об'єднаннями, медичними клініками та освітніми центрами.</p>
+        </div>
+
+        <div class="carousel-wrapper partners-carousel" id="partnersCarousel">
+          <button class="carousel-arrow carousel-arrow--dark carousel-arrow--prev" type="button" aria-label="Попередній партнер">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="partnersTrack">
+              <div class="partner-tile">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="14" stroke="#6f8089" stroke-width="1.8"/><path d="M14 20H26M20 14V26" stroke="#6f8089" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>УАКПТ</span>
+              </div>
+              <div class="partner-tile">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 29C10 22 14.5 17 20 17C25.5 17 30 22 30 29" stroke="#6f8089" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="12" r="4" stroke="#6f8089" stroke-width="1.8"/></svg>
+                <span>ІНСТИТУТ ГЕШТАЛЬТУ</span>
+              </div>
+              <div class="partner-tile">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="9" y="11" width="22" height="18" rx="3" stroke="#6f8089" stroke-width="1.8"/><path d="M14 17H26M14 22H22" stroke="#6f8089" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>МЕДЦЕНТР «БАЛАНС»</span>
+              </div>
+              <div class="partner-tile">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><polygon points="20,8 31,14 31,26 20,32 9,26 9,14" stroke="#6f8089" stroke-width="1.8"/><circle cx="20" cy="20" r="4" stroke="#6f8089" stroke-width="1.8"/></svg>
+                <span>КИЇВСЬКА ШКОЛА ПСИХОЛОГІЇ</span>
+              </div>
+              <div class="partner-tile">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 31C20 31 10 24.5 10 16.5C10 13.2 12.6 10.5 15.8 10.5C17.8 10.5 19.5 11.6 20 13.2C20.5 11.6 22.2 10.5 24.2 10.5C27.4 10.5 30 13.2 30 16.5C30 24.5 20 31 20 31Z" stroke="#6f8089" stroke-width="1.8"/></svg>
+                <span>ФОНД «ОПОРА»</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-arrow carousel-arrow--dark carousel-arrow--next" type="button" aria-label="Наступний партнер">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12. VIDEO SECTION ==================== -->
+    <section class="video-section section-soft">
+      <div class="decor-orbs" aria-hidden="true">
+        <span class="orb orb--video-1"></span>
+        <span class="orb orb--video-ring"></span>
+      </div>
+      <div class="container video-grid">
+        <div class="video-thumb-wrap">
+          <img src="assets/images/video-session.jpg" alt="Як проходить перша індивідуальна психологічна сесія">
+          <button type="button" class="video-play-btn" id="openVideoModal" aria-label="Відкрити відео про першу консультацію">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+
+        <div class="video-content">
+          <span class="eyebrow">ВІДЕО</span>
+          <h2 class="section-title">Індивідуальні сесії</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="lead-text">Подивіться коротке знайомство з форматом нашої роботи та дізнайтеся, як проходить перша зустріч.</p>
+          <p class="body-text">На першій консультації ми не заповнюємо довгих анкет і не ставимо «ярликів». У спокійному темпі обговорюємо ваш запит, очікування та разом окреслюємо зрозумілий план подальших кроків.</p>
+          <div class="video-actions">
+            <button type="button" class="btn btn-outline btn-md" id="openVideoModalSecondary">Дивитися відео</button>
+            <a href="#contact-form" class="btn btn-primary btn-md">Записатися на сесію</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 13. FAQ (STATIC 3x2 GRID) ==================== -->
+    <section class="faq-section section-white">
+      <svg class="decor-curves decor-curves--faq" viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-40 160C300 40 720 210 1120 80C1270 30 1380 90 1480 60" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+        <circle cx="1320" cy="145" r="28" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+      </svg>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">ЧАСТІ ПИТАННЯ</span>
+          <h2 class="section-title">Відповіді на популярні запитання</h2>
+          <div class="dots-divider dots-divider--teal" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Зібрали найважливіші деталі, які допомагають почуватися впевненіше перед першою консультацією.</p>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3 class="faq-question"><span class="faq-bullet" aria-hidden="true"></span>Як проходить перша сесія?</h3>
+            <p class="body-text">Ми знайомимося, ви розповідаєте про те, що турбує зараз, і разом формулюємо комфортний запит та формат подальшої роботи. Готуватися заздалегідь не потрібно.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question"><span class="faq-bullet" aria-hidden="true"></span>Скільки сесій зазвичай потрібно?</h3>
+            <p class="body-text">Для точкового запиту достатньо 5–10 зустрічей. Для глибинної роботи з тривалими патернами чи відновленням після кризи ми працюємо в довгостроковому ритмі.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question"><span class="faq-bullet" aria-hidden="true"></span>Чи ефективна терапія онлайн?</h3>
+            <p class="body-text">Так, дослідження підтверджують однакову ефективність онлайн- та очних сесій. Головне — тихе місце, стабільний інтернет і 50 хвилин часу лише для себе.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question"><span class="faq-bullet" aria-hidden="true"></span>Чи гарантується конфіденційність?</h3>
+            <p class="body-text">Абсолютно. Уся інформація, якою ви ділитеся на сесіях, суворо захищена етичним кодексом психолога і не передається третім особам або роботодавцям.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question"><span class="faq-bullet" aria-hidden="true"></span>Як перенести або скасувати запис?</h3>
+            <p class="body-text">Ви можете безкоштовно перенести або скасувати сесію щонайменше за 24 години до початку, написавши адміністратору в зручний месенджер.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question"><span class="faq-bullet" aria-hidden="true"></span>Чи призначає психолог медикаменти?</h3>
+            <p class="body-text">Психолог і психотерапевт працюють немедикаментозними методами. Якщо стан потребуватиме фармакотерапії, ми делікатно порадимо консультацію дружнього лікаря-психіатра.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 14. JOIN — FREE EVENTS ==================== -->
+    <section class="events-section section-soft">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">ПРИЄДНУЙТЕСЬ</span>
+          <h2 class="section-title">Безкоштовні події</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Відкриті лекції та практичні воркшопи наших психологів для підтримки ментального здоров'я.</p>
+        </div>
+
+        <div class="events-list">
+          <article class="event-row">
+            <div class="event-date">
+              <span class="event-day">14</span>
+              <span class="event-month">Грудень</span>
+            </div>
+            <div class="event-topic">
+              <h3 class="card-title">Як впоратися з тривогою у будні</h3>
+              <span class="event-meta">Воркшоп</span>
+            </div>
+            <div class="event-place">
+              <p class="event-venue"><strong>Центр «Ясність»</strong>, вул. Рейтарська, 19Б</p>
+              <span class="event-meta">11:00 – 13:30</span>
+            </div>
+            <div class="event-action">
+              <a href="#contact-form" class="btn btn-pink btn-md event-register-btn" data-event="14 грудня — Воркшоп «Як впоратися з тривогою у будні»">Зареєструватися</a>
+            </div>
+          </article>
+
+          <article class="event-row">
+            <div class="event-date">
+              <span class="event-day">22</span>
+              <span class="event-month">Грудень</span>
+            </div>
+            <div class="event-topic">
+              <h3 class="card-title">Здорові межі у стосунках та родині</h3>
+              <span class="event-meta">Лекція</span>
+            </div>
+            <div class="event-place">
+              <p class="event-venue"><strong>Онлайн (Zoom)</strong>, посилання після запису</p>
+              <span class="event-meta">18:30 – 20:00</span>
+            </div>
+            <div class="event-action">
+              <a href="#contact-form" class="btn btn-pink btn-md event-register-btn" data-event="22 грудня — Лекція «Здорові межі у стосунках та родині»">Зареєструватися</a>
+            </div>
+          </article>
+
+          <article class="event-row">
+            <div class="event-date">
+              <span class="event-day">29</span>
+              <span class="event-month">Грудень</span>
+            </div>
+            <div class="event-topic">
+              <h3 class="card-title">Профілактика емоційного вигорання</h3>
+              <span class="event-meta">Воркшоп</span>
+            </div>
+            <div class="event-place">
+              <p class="event-venue"><strong>Центр «Ясність»</strong>, вул. Рейтарська, 19Б</p>
+              <span class="event-meta">12:00 – 14:00</span>
+            </div>
+            <div class="event-action">
+              <a href="#contact-form" class="btn btn-pink btn-md event-register-btn" data-event="29 грудня — Воркшоп «Профілактика емоційного вигорання»">Зареєструватися</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 15. BLOG PREVIEW ==================== -->
+    <section class="blog-section section-white">
+      <svg class="decor-curves decor-curves--blog" viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-30 90C280 175 620 25 990 115C1210 168 1350 90 1470 70" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+        <circle cx="140" cy="130" r="24" stroke="#3ecddb" stroke-opacity="0.14" stroke-width="1.5"/>
+      </svg>
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">БЛОГ</span>
+          <h2 class="section-title">Статті наших спеціалістів</h2>
+          <div class="dots-divider dots-divider--teal" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="section-subtitle">Практичні матеріали про ментальне здоров'я, стосунки та емоційну стійкість.</p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <a href="article.html?slug=child-psychology" class="blog-thumb-link">
+              <img src="assets/images/blog-1.jpg" alt="Особливості дитячої психології">
+            </a>
+            <time class="blog-date" datetime="2026-11-18">18 листопада 2026</time>
+            <h3 class="blog-title"><a href="article.html?slug=child-psychology">Особливості дитячої психології: коли варто звернутися по підтримку</a></h3>
+            <p class="body-text">Як розрізнити вікові кризи та сигнали, що дитині потрібна професійна допомога, і як м'яко підготувати її до першої зустрічі.</p>
+          </article>
+
+          <article class="blog-card">
+            <a href="article.html?slug=how-to-trust-psychologist" class="blog-thumb-link">
+              <img src="assets/images/blog-2.jpg" alt="Як довіритися психологу на перших сесіях">
+            </a>
+            <time class="blog-date" datetime="2026-11-26">26 листопада 2026</time>
+            <h3 class="blog-title"><a href="article.html?slug=how-to-trust-psychologist">Як довіритися психологу та подолати страх першої консультації</a></h3>
+            <p class="body-text">Чому перед початком терапії часто виникає напруга, на які критерії звернути увагу при виборі фахівця та що є нормою у співпраці.</p>
+          </article>
+
+          <article class="blog-card">
+            <a href="article.html?slug=couples-therapy" class="blog-thumb-link">
+              <img src="assets/images/blog-3.jpg" alt="Кому і навіщо потрібна парна терапія">
+            </a>
+            <time class="blog-date" datetime="2026-12-04">4 грудня 2026</time>
+            <h3 class="blog-title"><a href="article.html?slug=couples-therapy">Кому і коли потрібна парна терапія: не лише у моменти кризи</a></h3>
+            <p class="body-text">Парне консультування допомагає не шукати винного, а побачити спільні патерни та повернути безпечний емоційний контакт.</p>
+          </article>
+        </div>
+
+        <div class="blog-footer-cta">
+          <a href="blog.html" class="btn btn-pink btn-md">Читати більше</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 16. CONTACTS SPLIT + MAP ==================== -->
+    <section class="contacts-section" id="contacts">
+      <div class="contacts-left section-soft">
+        <div class="contacts-card">
+          <span class="eyebrow">ЗАПЛАНУЙТЕ ВІЗИТ</span>
+          <h2 class="section-title">Контакти</h2>
+          <div class="dots-divider dots-divider--pink" aria-hidden="true"><span></span><span></span><span></span></div>
+
+          <h3 class="contacts-org">Ясність Психологія</h3>
+          <p class="body-text contacts-address">м. Київ, вул. Рейтарська, 19Б, офіс 12<br>Пн–Сб, 10:00 – 19:00</p>
+
+          <div class="contacts-links">
+            <a href="tel:+380674201895" class="contact-link">+38 (067) 420-18-95</a>
+            <a href="mailto:hello@yasnist-psy.ua" class="contact-link">hello@yasnist-psy.ua</a>
+          </div>
+
+          <div class="social-list social-list--pink contacts-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 8.4a2.7 2.7 0 0 0-1.9-1.9C17.6 6 12 6 12 6s-5.6 0-7.3.5a2.7 2.7 0 0 0-1.9 1.9C2.3 10.1 2.3 12 2.3 12s0 1.9.5 3.6a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.3.5 7.3.5s5.6 0 7.3-.5a2.7 2.7 0 0 0 1.9-1.9c.5-1.7.5-3.6.5-3.6s0-1.9-.5-3.6ZM10 14.8V9.2l4.8 2.8L10 14.8Z"/></svg>
+            </a>
+          </div>
+
+          <a href="#contact-form" class="btn btn-primary btn-md">Записатися на прийом</a>
+        </div>
+      </div>
+
+      <div class="contacts-map">
+        <!-- Minimalist monochrome fallback street map of central Kyiv (Reitarska St / Zoloti Vorota) -->
+        <svg class="map-fallback-svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="800" height="640" fill="#eceef2"/>
+          <path d="M-20 140 L820 260" stroke="#ffffff" stroke-width="18"/>
+          <path d="M-20 340 L820 290" stroke="#ffffff" stroke-width="24"/>
+          <path d="M120 -20 L210 660" stroke="#ffffff" stroke-width="16"/>
+          <path d="M430 -20 L380 660" stroke="#ffffff" stroke-width="22"/>
+          <path d="M650 -20 L600 660" stroke="#ffffff" stroke-width="14"/>
+          <path d="M50 480 L760 440" stroke="#ffffff" stroke-width="14"/>
+          <rect x="230" y="210" width="120" height="80" rx="6" fill="#e1e4ea"/>
+          <rect x="440" y="340" width="130" height="90" rx="6" fill="#e1e4ea"/>
+          <text x="195" y="318" fill="#8b909a" font-family="Nunito, sans-serif" font-size="13">вул. Рейтарська</text>
+          <text x="415" y="210" fill="#8b909a" font-family="Nunito, sans-serif" font-size="13" transform="rotate(84 415 210)">вул. Золотоворітська</text>
+          <text x="460" y="455" fill="#8b909a" font-family="Nunito, sans-serif" font-size="12">м. Золоті Ворота</text>
+        </svg>
+
+        <iframe
+          class="map-iframe"
+          title="Мапа: Київ, вул. Рейтарська, 19Б"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=50.4519,30.5113&amp;z=16&amp;output=embed">
+        </iframe>
+
+        <div class="map-overlay-ui">
+          <button type="button" class="map-pin-btn" id="reopenMapPopup" aria-label="Показати адресу на мапі">
+            <svg viewBox="0 0 28 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 1C6.8 1 1 6.8 1 14C1 23.8 14 37 14 37C14 37 27 23.8 27 14C27 6.8 21.2 1 14 1Z" fill="#010101"/>
+              <circle cx="14" cy="14" r="5" fill="#ffffff"/>
+            </svg>
+          </button>
+
+          <div class="map-info-card" id="mapInfoCard">
+            <button type="button" class="map-info-close" id="closeMapPopup" aria-label="Закрити підказку адреси">&times;</button>
+            <strong class="map-info-title">Ясність Психологія</strong>
+            <p class="map-info-text">м. Київ, вул. Рейтарська, 19Б, оф. 12</p>
+            <span class="map-info-hours">Пн–Сб: 10:00 – 19:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 17. FOOTER ==================== -->
+  <footer class="site-footer section-white">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-logo" aria-label="Ясність Психологія — вгору">
+          <svg class="brand-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 6C13.7 6 7 12.7 7 21C7 25.8 9.2 30.1 12.7 32.9V38H27.5V34.1C32.4 31.8 36 26.8 36 21C36 12.7 29.7 6 22 6Z" stroke="#3ecddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 28C22 22 25.5 17 30 15.5C29.2 21.2 25.8 25 22 28Z" stroke="#3ecddb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 28C22 23 19.2 19.4 15.5 18.2C16.2 22.8 18.8 26 22 28Z" stroke="#3ecddb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-think">ясність</span>
+            <span class="brand-psych">ПСИХОЛОГІЯ</span>
+          </span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Навігація у футері">
+          <a href="#about" class="nav-link">Про нас</a>
+          <a href="#services" class="nav-link">Послуги</a>
+          <a href="#testimonials" class="nav-link">Відгуки</a>
+          <a href="#contacts" class="nav-link">Контакти</a>
+        </nav>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 Ясність Психологія &middot;
+          <button type="button" class="footer-crisis-link" id="openCrisisModal">Екстрена підтримка та конфіденційність</button>
+        </p>
+        <p class="footer-rights">Усі права захищено</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--video">
+      <button type="button" class="modal-close" data-close-modal="videoModal" aria-label="Закрити вікно">&times;</button>
+      <div class="video-modal-player">
+        <img src="assets/images/video-session.jpg" alt="Індивідуальна психологічна сесія">
+        <div class="video-modal-caption">
+          <span class="eyebrow">ЯК ПРОХОДИТЬ ЗУСТРІЧ</span>
+          <h3 id="videoModalTitle" class="card-title">Перша індивідуальна сесія: 50 хвилин підтримки</h3>
+          <p class="body-text">На першій консультації психолог допомагає окреслити основні труднощі, пояснює принципи підходу, відповідає на ваші запитання та узгоджує комфортний ритм зустрічей. Жодного тиску чи оцінок — лише безпечний професійний простір.</p>
+          <a href="#contact-form" class="btn btn-primary btn-md" data-close-modal="videoModal">Записатися на першу сесію</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="crisisModal" role="dialog" aria-modal="true" aria-labelledby="crisisModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="crisisModal" aria-label="Закрити вікно">&times;</button>
+      <span class="eyebrow">ЕТИКА ТА БЕЗПЕКА</span>
+      <h3 id="crisisModalTitle" class="card-title">Важлива інформація для клієнтів</h3>
+      <p class="body-text">Планові психологічні консультації не замінюють екстрену медичну чи психіатричну допомогу. Якщо ви або ваші близькі перебуваєте в гострому кризовому стані чи загрозі життю, будь ласка, зверніться на цілодобові лінії підтримки:</p>
+      <ul class="crisis-list">
+        <li><strong>103</strong> — екстрена медична допомога в Україні</li>
+        <li><strong>7333</strong> — цілодобова лінія запобігання суїцидам та психологічної підтримки Lifeline Ukraine</li>
+        <li><strong>0 800 100 102</strong> — лінія психологічної підтримки Національної психологічної асоціації</li>
+      </ul>
+      <p class="body-text">Усі персональні дані, передані через форму запису, використовуються виключно для зв'язку та організації вашої консультації.</p>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
