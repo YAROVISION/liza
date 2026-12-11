@@ -29,8 +29,10 @@ jobs:
 
       - name: Stage public static files
         run: |
-          mkdir -p _site
-          cp -r index.html blog.html article.html CNAME .nojekyll css js assets _site/
+          mkdir -p _site/assets
+          cp index.html anastasiia-zhurenko.html yelyzaveta-hulak.html daria-voronetska.html ivanna-makarchuk.html halyna-fedkiv.html valeriia-bavykina.html CNAME .nojekyll _site/
+          cp -r css js _site/
+          cp -r assets/favicon.svg assets/images _site/assets/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

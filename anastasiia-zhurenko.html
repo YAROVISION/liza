@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анастасія Журенко — Звʼязок / Zviyazok</title>
+  <meta name="description" content="Анастасія Журенко — психологиня-консультантка (4-й курс НУ «Львівська політехніка»). Індивідуальні та парні консультації, сімейне консультування та арттерапія.">
+  <link rel="canonical" href="https://liza.lexis.blog/anastasiia-zhurenko.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Звʼязок / Zviyazok — на головну">
+        <svg class="brand-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="17" cy="24" r="10" stroke="#354024" stroke-width="2.3"/>
+          <circle cx="27" cy="20" r="10" stroke="#889063" stroke-width="2.3"/>
+          <path d="M22 27C22 21 25 16 29 14.2C28.3 19.5 25.5 23.8 22 27Z" fill="#889063" fill-opacity="0.22" stroke="#354024" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">Звʼязок</span>
+          <span class="brand-sub">Zviyazok</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Головна навігація">
+          <a href="index.html#services" class="nav-link">Послуги</a>
+          <a href="index.html#specialists" class="nav-link">Спеціалісти</a>
+          <a href="index.html#about" class="nav-link">Про проєкт</a>
+          <a href="index.html#faq" class="nav-link">Запитання</a>
+          <a href="index.html#contacts" class="nav-link">Контакти</a>
+        </nav>
+
+        <a href="index.html#specialists" class="btn btn-primary btn-sm header-cta">Усі спеціалісти</a>
+
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container">
+        <nav class="mobile-nav" aria-label="Мобільна навігація">
+          <a href="index.html#services" class="mobile-nav-link">Послуги</a>
+          <a href="index.html#specialists" class="mobile-nav-link">Спеціалісти</a>
+          <a href="index.html#about" class="mobile-nav-link">Про проєкт</a>
+          <a href="index.html#faq" class="mobile-nav-link">Запитання</a>
+          <a href="index.html#contacts" class="mobile-nav-link">Контакти</a>
+        </nav>
+        <a href="index.html#specialists" class="btn btn-primary btn-md">Усі спеціалісти</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-page section-soft" id="specialistProfileRoot" data-specialist-id="anastasiia-zhurenko"></main>
+
+  <footer class="site-footer section-white">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand-logo" aria-label="Звʼязок / Zviyazok — на головну">
+          <svg class="brand-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="17" cy="24" r="10" stroke="#354024" stroke-width="2.3"/>
+            <circle cx="27" cy="20" r="10" stroke="#889063" stroke-width="2.3"/>
+            <path d="M22 27C22 21 25 16 29 14.2C28.3 19.5 25.5 23.8 22 27Z" fill="#889063" fill-opacity="0.22" stroke="#354024" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-main">Звʼязок</span>
+            <span class="brand-sub">Zviyazok</span>
+          </span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Навігація у футері">
+          <a href="index.html#services" class="nav-link">Послуги</a>
+          <a href="index.html#specialists" class="nav-link">Спеціалісти</a>
+          <a href="index.html#about" class="nav-link">Про проєкт</a>
+          <a href="index.html#faq" class="nav-link">Запитання</a>
+          <a href="index.html#contacts" class="nav-link">Контакти</a>
+        </nav>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 Звʼязок / Zviyazok &middot;
+          <button type="button" class="footer-crisis-link" id="openCrisisModal">Екстрена підтримка та етика</button>
+        </p>
+        <p class="footer-rights">Простір, де виникає взаєморозуміння</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="modal-backdrop" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="modal-dialog modal-dialog--lightbox">
+      <button type="button" class="modal-close" data-close-modal="certLightbox" aria-label="Закрити перегляд">&times;</button>
+      <img src="" alt="" id="lightboxImg" class="lightbox-image">
+      <div class="lightbox-controls">
+        <button type="button" class="btn btn-outline btn-sm" id="lightboxPrev">&larr; Попередній</button>
+        <span id="lightboxTitle" style="font-size: 14px; font-weight: 700; color: #4c3d19; text-align: center;"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="lightboxNext">Наступний &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crisis Support Modal -->
+  <div class="modal-backdrop" id="crisisModal" role="dialog" aria-modal="true" aria-labelledby="crisisModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="crisisModal" aria-label="Закрити вікно">&times;</button>
+      <span class="eyebrow">ЕТИКА ТА БЕЗПЕКА</span>
+      <h3 id="crisisModalTitle" class="card-title">Важлива інформація для клієнтів</h3>
+      <p class="body-text">Консультації студентів-психологів не замінюють екстрену медичну або психіатричну допомогу. У гострому кризовому стані зверніться на цілодобові лінії підтримки:</p>
+      <ul class="crisis-list">
+        <li><strong>103</strong> — екстрена медична допомога в Україні</li>
+        <li><strong>7333</strong> — цілодобова лінія Lifeline Ukraine</li>
+        <li><strong>0 800 100 102</strong> — лінія Національної психологічної асоціації</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="js/specialists.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
