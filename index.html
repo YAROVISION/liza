@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 
@@ -274,7 +274,7 @@
           <span class="eyebrow">ПРЯМИЙ ЗАПИС</span>
           <h2 class="section-title">Швидкий запис до спеціалістки</h2>
           <div class="dots-divider dots-divider--moss" aria-hidden="true"><span></span><span></span><span></span></div>
-          <p class="section-subtitle">У нашому просторі немає спільного адміністратора — оберіть спеціалістку й бажаний час, щоб отримати її прямий контакт і готовий текст звернення.</p>
+          <p class="section-subtitle">У нашому просторі немає спільного адміністратора — оберіть спеціалістку й залиште контакт, щоб заявка надійшла їй напряму в Telegram, або скористайтеся прямими контактами.</p>
 
           <form class="appointment-form" id="appointmentForm">
             <div class="form-field">
@@ -291,9 +291,36 @@
             </div>
 
             <div class="form-field">
-              <label for="clientName" class="form-label">Ваше імʼя (необовʼязково)</label>
-              <input type="text" id="clientName" name="name" class="pill-input" placeholder="Як до вас звертатися?" autocomplete="name">
+              <label for="clientName" class="form-label">Ваше імʼя *</label>
+              <input type="text" id="clientName" name="name" class="pill-input" placeholder="Як до вас звертатися?" autocomplete="name" maxlength="100" required>
             </div>
+
+            <div class="form-field">
+              <label for="clientContact" class="form-label">Контактний номер або Telegram *</label>
+              <input type="text" id="clientContact" name="contact" class="pill-input" placeholder="+380 67 123 45 67 або @username" autocomplete="tel" maxlength="120" required>
+            </div>
+
+            <fieldset class="form-field channel-fieldset">
+              <legend class="form-label">Де зручніше отримати відповідь</legend>
+              <div class="channel-pills" role="radiogroup">
+                <label class="channel-pill">
+                  <input type="radio" name="preferredChannel" value="Telegram" checked>
+                  <span class="channel-pill-label">Telegram</span>
+                </label>
+                <label class="channel-pill">
+                  <input type="radio" name="preferredChannel" value="Viber">
+                  <span class="channel-pill-label">Viber</span>
+                </label>
+                <label class="channel-pill">
+                  <input type="radio" name="preferredChannel" value="WhatsApp">
+                  <span class="channel-pill-label">WhatsApp</span>
+                </label>
+                <label class="channel-pill">
+                  <input type="radio" name="preferredChannel" value="Телефон">
+                  <span class="channel-pill-label">Телефон</span>
+                </label>
+              </div>
+            </fieldset>
 
             <div class="form-field datetime-field" id="datetimeField">
               <label class="form-label">Орієнтовна дата та час (необовʼязково)</label>
@@ -327,8 +354,21 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-block">Показати контакти спеціалістки</button>
+            <div class="form-field">
+              <label for="clientMessage" class="form-label">Коротко про запит (необовʼязково)</label>
+              <textarea id="clientMessage" name="message" class="pill-input pill-textarea" rows="3" maxlength="1000" placeholder="Опишіть запит або поставте запитання..."></textarea>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="clientWebsite">Ваш сайт</label>
+              <input type="text" id="clientWebsite" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="appointmentSubmitBtn">Надіслати заявку спеціалістці</button>
+            <button type="button" class="btn btn-muted btn-sm btn-block" id="showDirectContactsBtn">Або переглянути прямі контакти спеціалістки</button>
           </form>
+
+          <div class="form-status" id="appointmentStatus" role="status" aria-live="polite" hidden></div>
 
           <div class="booking-handoff" id="bookingHandoff" hidden>
             <h3 class="booking-handoff-title" id="handoffTitle"></h3>
@@ -500,7 +540,7 @@
     </div>
   </div>
 
-  <script src="js/specialists.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/specialists.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

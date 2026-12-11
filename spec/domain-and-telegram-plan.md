@@ -128,7 +128,7 @@
    `https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/getUpdates`
 2. У відповіді знайти повідомлення кожної з 6 спеціалісток (за надісланим імʼям та прізвищем) і виписати їхні числові `message.chat.id`.
    - *Примітка:* Telegram зберігає оновлення в `getUpdates` протягом 24 годин. Якщо хтось написав давно і повідомлення вже зникло, попросити цю спеціалістку ще раз надіслати своє імʼя боту.
-3. Записати `TELEGRAM_BOT_TOKEN` та відповідність `specialist_id -> chat_id` у конфігурацію `/opt/psystudent-feedback/.env` на Hostinger VPS для всіх 6 спеціалісток:
+3. Записати `TELEGRAM_BOT_TOKEN` та відповідність `specialist_id -> chat_id` у конфігурацію `/docker/psystudent/feedback/.env` на Hostinger VPS для всіх 6 спеціалісток:
    - `CHAT_ID_ANASTASIIA_ZHURENKO`
    - `CHAT_ID_YELYZAVETA_HULAK`
    - `CHAT_ID_DARIA_VORONETSKA`
@@ -138,27 +138,29 @@
 
 ### Крок 2. Локальний API-обробник на Hostinger VPS
 
-1. Створити окрему директорію для сервісу поза web root (наприклад, `/opt/psystudent-feedback`).
-2. Реалізувати мінімальний сервер на **Node.js 20** (1 файл, вбудовані `node:http`, `fetch` і `--env-file`, без `node_modules`), який слухає лише `127.0.0.1:3001` і приймає `POST /api/feedback`.
-   - Оскільки сайт і `/api/feedback` працюють на одному домені `https://psystudent.online` через Nginx reverse proxy, окремі налаштування CORS не потрібні.
-3. Зберігати `TELEGRAM_BOT_TOKEN` та 6 змінних `CHAT_ID_*` (`CHAT_ID_ANASTASIIA_ZHURENKO`, `CHAT_ID_YELYZAVETA_HULAK`, `CHAT_ID_DARIA_VORONETSKA`, `CHAT_ID_IVANNA_MAKARCHUK`, `CHAT_ID_HALYNA_FEDKIV`, `CHAT_ID_VALERIIA_BAVYKINA`) у `/opt/psystudent-feedback/.env` із правами `chmod 600` (файл не комітиться в Git).
-4. Додати валідацію, маршрутизацію та захист:
+1. Створити окрему директорію для сервісу поза web root: `/docker/psystudent/feedback` (скрипт `server/feedback-server.mjs` у репозиторії монтується у контейнер `psystudent-feedback` на базі `node:20-alpine` без відкриття порту назовні).
+2. Реалізувати мінімальний сервер на **Node.js 20** (1 файл, вбудовані `node:http`, `fetch` і `--env-file`, без `node_modules`), який слухає порт `3001` у внутрішній мережі Docker і приймає `POST /api/feedback` та `GET /api/health` через проксі `psystudent-web` Nginx (`location = /api/feedback` із `limit_req`).
+   - Оскільки сайт і `/api/feedback` працюють на одному домені `https://psystudent.online`, окремі налаштування CORS не потрібні.
+3. Зберігати `TELEGRAM_BOT_TOKEN` та 6 змінних `CHAT_ID_*` (`CHAT_ID_ANASTASIIA_ZHURENKO`, `CHAT_ID_YELYZAVETA_HULAK`, `CHAT_ID_DARIA_VORONETSKA`, `CHAT_ID_IVANNA_MAKARCHUK`, `CHAT_ID_HALYNA_FEDKIV`, `CHAT_ID_VALERIIA_BAVYKINA`) у `/docker/psystudent/feedback/.env` із правами `chmod 600` (файл не комітиться в Git).
+4. Додати валідацію, маршрутизацію, захист і кнопки швидкої відповіді:
    - перевірка, що `specialistId` належить до списку дозволених 6 спеціалісток (для невідомих ID повертати `400 Bad Request`), і відправка повідомлення на відповідний `chat_id`;
-   - перевірка обовʼязкових полів та обмеження довжини тексту;
-   - екранування спецсимволів перед відправкою в Telegram (`parse_mode: HTML` або `MarkdownV2`);
-   - honeypot-поле проти простих ботів + обмеження частоти запитів (rate limit у Nginx через `limit_req_zone` або в самому сервісі).
-5. Налаштувати автозапуск сервісу через `systemd` або вже встановлений на VPS `pm2`, щоб він автоматично підіймався після перезавантаження VPS.
+   - перевірка обовʼязкових полів (`name`, `contact`), вибраного каналу відповіді (`Telegram` / `Viber` / `WhatsApp` / `Телефон`) та обмеження довжини тексту;
+   - екранування спецсимволів перед відправкою в Telegram (`parse_mode: HTML`) + inline-кнопки швидкого переходу (`Написати в Telegram` / `Написати у WhatsApp`) за контактом клієнта;
+   - honeypot-поле (`website`) проти простих ботів + обмеження частоти запитів (`limit_req_zone` у Nginx та rate limit у сервісі).
+5. Налаштувати автозапуск контейнера `psystudent-feedback` (`restart: unless-stopped`) через `/docker/psystudent/docker-compose.yml`.
 
 ### Крок 3. Форма на сайті (`index.html`, `css/styles.css`, `js/main.js`)
 
-1. У секції `#contacts` (`index.html`) додати компактну форму зворотного звʼязку в стилі сайту:
-   - **Вибір спеціалістки** (обовʼязковий випадаючий список, автоматично наповнюється із `window.SPECIALISTS` — усі 6 спеціалісток, адже спільного адміністратора немає)
+1. Оновити форму **«Швидкий запис до спеціалістки»** (`#contact-form` / `#appointmentForm` в `index.html`):
+   - **Вибір спеціалістки** (обовʼязковий випадаючий список із `window.SPECIALISTS` — усі 6 спеціалісток, адже спільного адміністратора немає)
+   - Формат зустрічі (`Онлайн` / `Офлайн (Львів)`)
    - Імʼя клієнта (обовʼязкове)
-   - Контакт для відповіді: Telegram `@username` або телефон (обовʼязкове)
-   - Текст повідомлення (обовʼязкове)
-   - Приховане антиспам-поле (honeypot) + кнопка «Надіслати в Telegram»
-2. У `css/styles.css` оформити поля, стани завантаження/успіху/помилки та адаптивність під мобільні.
-3. У `js/main.js` додати `fetch('/api/feedback', { method: 'POST', ... })` із передачею `specialistId`, блокуванням повторного кліку під час відправки та показом повідомлення про успішну доставку.
+   - **Контактний номер або Telegram `@username`** (обовʼязкове поле `#clientContact`)
+   - **Зручний спосіб відповіді** (`Telegram` / `Viber` / `WhatsApp` / `Телефон`)
+   - Орієнтовна дата та час (необовʼязкове) і короткий опис запиту (`#clientMessage`, необовʼязкове)
+   - Приховане антиспам-поле (honeypot) + кнопка «Надіслати заявку спеціалістці» + кнопка перегляду прямих контактів
+2. У `css/styles.css` оформити поля, перемикач каналу відповіді, стани завантаження/успіху/помилки та адаптивність під мобільні.
+3. У `js/main.js` додати `fetch('/api/feedback', { method: 'POST', ... })` із блокуванням повторного кліку, статусом доставки та автоматичним fallback до блоку прямих контактів спеціалістки (`#bookingHandoff`), якщо бот ще не підключений (`503 BOT_NOT_CONFIGURED`).
 
 ### Крок 4. Перевірка
 

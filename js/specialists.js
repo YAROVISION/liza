@@ -100,9 +100,9 @@ window.SPECIALISTS = [
     shortName: 'Дарʼя В.',
     role: 'Студентка 4-го курсу бакалаврату · Основи психоаналізу',
     approaches: ['Основи психоаналізу'],
-    formatLabel: 'Дорослі та підлітки 14+',
-    filters: ['online', 'teens'],
-    priceFrom: '850 грн',
+    formatLabel: 'Онлайн / офлайн · 14+',
+    filters: ['online', 'offline', 'teens'],
+    priceFrom: '700 грн',
     photo: 'assets/images/specialists/daria-voronetska.jpg',
     shortBio: 'Разом досліджуємо те, що залишається непоміченим, працюючи з тривожністю, вигоранням, повторюваними сценаріями та відчуттям самотності.',
     about: [
@@ -123,16 +123,16 @@ window.SPECIALISTS = [
       'Почуття самотності чи покинутості.'
     ],
     services: [
-      { title: 'Індивідуальна консультація для дорослих', note: 'Онлайн-формат', price: '850 грн' },
-      { title: 'Консультація для підлітків (від 14 років)', note: 'Індивідуальний формат', price: '850 грн' }
+      { title: 'Індивідуальна консультація для дорослих', note: 'Онлайн або офлайн (ціна однакова незалежно від формату)', price: '700 грн' },
+      { title: 'Консультація для підлітків (від 14 років)', note: 'Онлайн або офлайн (ціна однакова незалежно від формату)', price: '700 грн' }
     ],
     certificates: [
       { src: 'assets/images/certificates/voronetska-1.jpg', title: 'Диплом / сертифікат про підготовку' },
       { src: 'assets/images/certificates/voronetska-2.jpg', title: 'Сертифікат курсу «Основи психоаналізу» (90 годин)' }
     ],
     contacts: [
-      { label: 'Телефон', value: '+380668045023', href: 'tel:+380668045023', external: false },
-      { label: 'Telegram', value: '+380668045023', href: 'https://t.me/+380668045023', external: true }
+      { label: 'Telegram', value: '@dorothy_vv', href: 'https://t.me/dorothy_vv', external: true },
+      { label: 'Телефон', value: '+380668045023', href: 'tel:+380668045023', external: false }
     ]
   },
   {

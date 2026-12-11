@@ -250,11 +250,17 @@
     });
   }
 
-  /* ---------- 5. Booking Helper Form (Personal Contact Handoff) ---------- */
+  /* ---------- 5. Booking Helper & Telegram Feedback Form ---------- */
   const bookingForm = document.getElementById('appointmentForm');
   const specialistSelect = document.getElementById('specialistSelect');
   const formatSelect = document.getElementById('formatSelect');
   const clientNameInput = document.getElementById('clientName');
+  const clientContactInput = document.getElementById('clientContact');
+  const clientMessageInput = document.getElementById('clientMessage');
+  const clientWebsiteInput = document.getElementById('clientWebsite');
+  const appointmentSubmitBtn = document.getElementById('appointmentSubmitBtn');
+  const showDirectContactsBtn = document.getElementById('showDirectContactsBtn');
+  const appointmentStatus = document.getElementById('appointmentStatus');
   const handoffBox = document.getElementById('bookingHandoff');
   const handoffTitle = document.getElementById('handoffTitle');
   const handoffMessage = document.getElementById('handoffMessage');
@@ -276,17 +282,39 @@
       specialistSelect.value = requestedId;
     }
 
+    function getSelectedChannel() {
+      const checked = bookingForm.querySelector('input[name="preferredChannel"]:checked');
+      return checked ? checked.value : 'Telegram';
+    }
+
+    function showFormStatus(kind, text) {
+      if (!appointmentStatus) return;
+      appointmentStatus.className = `form-status form-status--${kind}`;
+      appointmentStatus.textContent = text;
+      appointmentStatus.hidden = false;
+    }
+
+    function hideFormStatus() {
+      if (!appointmentStatus) return;
+      appointmentStatus.hidden = true;
+      appointmentStatus.textContent = '';
+    }
+
     function updateHandoffPreview() {
       const selected = specialists.find((s) => s.id === specialistSelect.value) || specialists[0];
       if (!selected || !handoffBox) return;
 
       const visitorName = clientNameInput && clientNameInput.value.trim() ? clientNameInput.value.trim() : 'клієнт';
+      const contactVal = clientContactInput && clientContactInput.value.trim() ? clientContactInput.value.trim() : '';
+      const channelVal = getSelectedChannel();
       const formatVal = formatSelect ? formatSelect.value : 'Онлайн';
       const dateVal = hiddenDateTime && hiddenDateTime.value ? `, орієнтовний час: ${hiddenDateTime.value}` : '';
+      const messageVal = clientMessageInput && clientMessageInput.value.trim() ? ` Запит: ${clientMessageInput.value.trim()}` : '';
+      const contactPart = contactVal ? ` Контакт для відповіді (${channelVal}): ${contactVal}.` : '';
 
-      const messageText = `Вітаю, ${selected.name.split(' ')[0]}! Мене звати ${visitorName}. Хочу записатися на консультацію (${formatVal}${dateVal}).`;
+      const messageText = `Вітаю, ${selected.name.split(' ')[0]}! Мене звати ${visitorName}. Хочу записатися на консультацію (${formatVal}${dateVal}).${contactPart}${messageVal}`;
 
-      handoffTitle.textContent = `Прямий запис до: ${selected.name}`;
+      handoffTitle.textContent = `Прямі контакти: ${selected.name}`;
       handoffMessage.textContent = messageText;
       handoffLinks.innerHTML = selected.contacts.map((c) => `
         <a href="${escapeHtml(c.href)}" ${c.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-primary btn-sm">
@@ -299,14 +327,116 @@
       handoffBox.hidden = false;
     }
 
-    bookingForm.addEventListener('submit', (e) => {
+    if (showDirectContactsBtn) {
+      showDirectContactsBtn.addEventListener('click', () => {
+        hideFormStatus();
+        updateHandoffPreview();
+        if (copyFeedback) copyFeedback.hidden = true;
+        if (handoffBox) {
+          handoffBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      updateHandoffPreview();
       if (copyFeedback) copyFeedback.hidden = true;
+      hideFormStatus();
+
+      const selected = specialists.find((s) => s.id === specialistSelect.value) || specialists[0];
+      const name = clientNameInput ? clientNameInput.value.trim() : '';
+      const contact = clientContactInput ? clientContactInput.value.trim() : '';
+      const preferredChannel = getSelectedChannel();
+      const format = formatSelect ? formatSelect.value : 'Онлайн';
+      const datetime = hiddenDateTime ? hiddenDateTime.value.trim() : '';
+      const message = clientMessageInput ? clientMessageInput.value.trim() : '';
+      const website = clientWebsiteInput ? clientWebsiteInput.value.trim() : '';
+
+      if (!name) {
+        showFormStatus('error', 'Вкажіть, будь ласка, ваше імʼя.');
+        if (clientNameInput) clientNameInput.focus();
+        return;
+      }
+
+      if (contact.length < 4) {
+        showFormStatus('error', 'Вкажіть номер телефону або Telegram @username, щоб спеціалістка могла відповісти.');
+        if (clientContactInput) clientContactInput.focus();
+        return;
+      }
+
+      const defaultBtnText = appointmentSubmitBtn ? appointmentSubmitBtn.textContent : '';
+      if (appointmentSubmitBtn) {
+        appointmentSubmitBtn.disabled = true;
+        appointmentSubmitBtn.textContent = 'Надсилаємо...';
+      }
+
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            specialistId: selected ? selected.id : specialistSelect.value,
+            format,
+            name,
+            contact,
+            preferredChannel,
+            datetime,
+            message,
+            website,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          showFormStatus(
+            'success',
+            `Заявку надіслано спеціалістці (${selected.name}). Вона відповість вам у ${preferredChannel} за контактом ${contact}.`,
+          );
+          if (handoffBox) handoffBox.hidden = true;
+          if (clientNameInput) clientNameInput.value = '';
+          if (clientContactInput) clientContactInput.value = '';
+          if (clientMessageInput) clientMessageInput.value = '';
+          if (hiddenDateTime) hiddenDateTime.value = '';
+          if (datePickerDisplay) {
+            datePickerDisplay.textContent = 'Оберіть дату та час';
+            datePickerDisplay.className = 'picker-placeholder';
+          }
+          return;
+        }
+
+        if (res.status === 503 && data.code === 'BOT_NOT_CONFIGURED') {
+          showFormStatus(
+            'error',
+            'Онлайн-відправка в Telegram зараз завершує налаштування. Ви можете миттєво написати спеціалістці напряму за контактами нижче — текст звернення вже підготовлено.',
+          );
+          updateHandoffPreview();
+          return;
+        }
+
+        showFormStatus(
+          'error',
+          data.error || 'Не вдалося надіслати заявку. Спробуйте ще раз або скористайтеся прямими контактами нижче.',
+        );
+        if (res.status >= 500) {
+          updateHandoffPreview();
+        }
+      } catch (_) {
+        showFormStatus(
+          'error',
+          'Помилка зʼєднання. Скористайтеся готовим текстом та прямими контактами спеціалістки нижче.',
+        );
+        updateHandoffPreview();
+      } finally {
+        if (appointmentSubmitBtn) {
+          appointmentSubmitBtn.disabled = false;
+          appointmentSubmitBtn.textContent = defaultBtnText || 'Надіслати заявку спеціалістці';
+        }
+      }
     });
 
     specialistSelect.addEventListener('change', () => {
-      if (!handoffBox.hidden) updateHandoffPreview();
+      if (handoffBox && !handoffBox.hidden) updateHandoffPreview();
     });
 
     if (copyMessageBtn) {
